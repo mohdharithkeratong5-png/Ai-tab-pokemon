@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Tangkap Ilmu AITAB</title>
+<meta name="claude:search" content="Permainan kuiz 2D bertema Pokémon Go dengan paparan padang rumput. Soalan AITAB (Al-Ijarah Thumma Al-Bai) dipaparkan dalam kotak dialog, empat Pokémon membawa pilihan jawapan dalam gelembung dialog, dan pemain membaling Pokéball ke jawapan. Ada skor berdasarkan kelajuan dan scoreboard. Serupa kuiz pembiayaan Islam.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#dfe6f2;--card:#fff;--text:#1d2233;--muted:#6b7390;--line:#e1e5f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1118;--card:#1c2030;--text:#eef0f8;--muted:#9aa2bf;--line:#2b3148}}
+:root[data-theme="dark"]{--bg:#0e1118;--card:#1c2030;--text:#eef0f8;--muted:#9aa2bf;--line:#2b3148}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.scene{position:relative;width:100%;max-width:440px;margin:0 auto;height:100vh;height:100dvh;max-height:860px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,#7ec8f0 0,#bfe6fb 17%,#5fb040 17.2%,#3d8b2b 100%)}
+.scene::before{content:"";position:absolute;inset:17% 0 0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 22px,transparent 22px 44px)}
+.trees{position:absolute;left:0;top:0;width:100%;height:18%}
+.hud{position:relative;z-index:2;display:flex;justify-content:space-between;padding:10px 14px 0;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.dialog{position:relative;z-index:2;margin:8px 12px 0;background:#fff;color:#1d2233;border:3px solid #20243a;border-radius:16px;padding:10px 14px 12px;font-weight:700;font-size:15px;line-height:1.35;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.ql{display:flex;justify-content:space-between;font-size:11px;color:#e53935;font-weight:800;margin-bottom:4px}
+.bar{height:6px;background:#e1e5f0;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:100%;background:#f5b301}
+.field{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px 8px;padding:12px 10px 0}
+.cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;border:0;background:none;padding:0;min-height:0;cursor:pointer;font:inherit}
+.bub{position:relative;width:100%;background:#fff;color:#1d2233;border:2.5px solid #20243a;border-radius:12px;padding:5px 7px;font-size:12px;font-weight:700;line-height:1.25;text-align:center;margin-bottom:9px}
+.bub::after{content:"";position:absolute;left:50%;bottom:-9px;width:11px;height:11px;background:inherit;border:inherit;border-width:0 2.5px 2.5px 0;transform:translateX(-50%) rotate(45deg)}
+.bub.ok{background:#c9f7d3;border-color:#1c8a3c}
+.bub.bad{background:#ffd3d0;border-color:#c62828}
+.mon svg{width:clamp(56px,20vw,80px);height:auto;display:block;filter:drop-shadow(0 6px 3px rgba(0,0,0,.3))}
+.mon{animation:bob 2s ease-in-out infinite}
+.cell:nth-child(2n) .mon{animation-delay:-.8s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.tag{font-size:11px;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.spark{position:absolute;bottom:22px;font-size:40px;pointer-events:none}
+.fb{position:relative;z-index:2;min-height:56px;margin:0 14px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;font-size:13px;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:pre-line}
+.ballwrap{position:relative;z-index:3;height:84px;display:flex;justify-content:center;align-items:center}
+.ball{width:62px;height:62px}
+.ball svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.center{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding:16px;min-height:0}
+.card{background:var(--card);color:var(--text);border:3px solid #20243a;border-radius:18px;padding:16px;max-height:100%;overflow:auto}
+h1{margin:0 0 4px;font-size:26px;text-align:center;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.sub{color:#fff;text-align:center;margin:0 0 14px;text-shadow:0 1px 3px rgba(0,0,0,.6);font-weight:600}
+input{width:100%;font:inherit;padding:13px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text);margin:8px 0}
+.btn{width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:16px;background:#e53935;color:#fff;margin-top:8px;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--text);border:2px solid var(--line)}
+.big{font-size:54px;text-align:center;font-weight:900;color:#e53935;margin:2px 0}
+.muted{color:var(--muted);font-size:13px;text-align:center;margin:8px 0 0}
+.row{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line)}
+.row:last-of-type{border:0}
+.row .r{width:32px;text-align:center;font-weight:800}
+.row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sc{font-weight:800}
+.row.me{background:rgba(245,179,1,.2);border-radius:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const MONS=[
+{n:"Pikachu",s:'<svg viewBox="0 0 80 80"><path d="M58 62L72 50L66 44L78 30" stroke="#c8861c" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M24 28L16 4L32 20Z" fill="#f7d02c"/><path d="M16 4L19 12L13 9Z" fill="#222"/><path d="M56 28L64 4L48 20Z" fill="#f7d02c"/><path d="M64 4L61 12L67 9Z" fill="#222"/><ellipse cx="40" cy="56" rx="19" ry="20" fill="#f7d02c"/><circle cx="40" cy="36" r="19" fill="#f7d02c"/><circle cx="32" cy="34" r="3" fill="#222"/><circle cx="48" cy="34" r="3" fill="#222"/><circle cx="24" cy="42" r="4.5" fill="#e8453c"/><circle cx="56" cy="42" r="4.5" fill="#e8453c"/><path d="M36 43Q40 47 44 43" stroke="#222" stroke-width="2" fill="none"/></svg>'},
+{n:"Charmander",s:'<svg viewBox="0 0 80 80"><path d="M56 64Q74 64 70 46" stroke="#f08030" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 26Q80 40 70 48Q60 40 70 26Z" fill="#ff5a1f"/><path d="M70 36Q75 43 70 48Q65 43 70 36Z" fill="#ffd23f"/><ellipse cx="40" cy="56" rx="19" ry="20" fill="#f08030"/><ellipse cx="40" cy="60" rx="10" ry="13" fill="#f8d79a"/><circle cx="40" cy="32" r="18" fill="#f08030"/><circle cx="33" cy="31" r="3.2" fill="#222"/><circle cx="47" cy="31" r="3.2" fill="#222"/><path d="M36 41Q40 44 44 41" stroke="#222" stroke-width="2" fill="none"/></svg>'},
+{n:"Squirtle",s:'<svg viewBox="0 0 80 80"><path d="M58 64Q74 64 68 50Q64 44 70 42" stroke="#6cc3e0" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="56" rx="6" ry="12" fill="#a9703a"/><ellipse cx="60" cy="56" rx="6" ry="12" fill="#a9703a"/><ellipse cx="40" cy="56" rx="18" ry="20" fill="#6cc3e0"/><ellipse cx="40" cy="58" rx="11" ry="14" fill="#f6e3a0"/><circle cx="40" cy="32" r="18" fill="#6cc3e0"/><circle cx="33" cy="31" r="3.4" fill="#5a3512"/><circle cx="47" cy="31" r="3.4" fill="#5a3512"/><path d="M35 41Q40 45 45 41" stroke="#222" stroke-width="2" fill="none"/></svg>'},
+{n:"Bulbasaur",s:'<svg viewBox="0 0 80 80"><ellipse cx="40" cy="24" rx="19" ry="15" fill="#3fa356"/><path d="M40 6Q32 14 40 22Q48 14 40 6Z" fill="#2c7d3f"/><ellipse cx="40" cy="56" rx="23" ry="18" fill="#7fcfb8"/><ellipse cx="40" cy="42" rx="20" ry="15" fill="#7fcfb8"/><circle cx="22" cy="50" r="3" fill="#4aa58e"/><circle cx="58" cy="52" r="3" fill="#4aa58e"/><circle cx="32" cy="42" r="4" fill="#fff"/><circle cx="48" cy="42" r="4" fill="#fff"/><circle cx="32" cy="42" r="2.4" fill="#d6262b"/><circle cx="48" cy="42" r="2.4" fill="#d6262b"/><path d="M36 50Q40 53 44 50" stroke="#222" stroke-width="2" fill="none"/></svg>'}
+];
+const BALL='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#fff" stroke="#20243a" stroke-width="5"/><path d="M3 32A29 29 0 0 1 61 32Z" fill="#e53935" stroke="#20243a" stroke-width="5" stroke-linejoin="round"/><line x1="3" y1="32" x2="61" y2="32" stroke="#20243a" stroke-width="5"/><circle cx="32" cy="32" r="9" fill="#fff" stroke="#20243a" stroke-width="5"/></svg>';
+const TREES='<svg class="trees" viewBox="0 0 400 100" preserveAspectRatio="none"><g fill="#2f7a35"><circle cx="20" cy="80" r="42"/><circle cx="90" cy="90" r="38"/><circle cx="160" cy="78" r="44"/><circle cx="240" cy="92" r="40"/><circle cx="310" cy="80" r="44"/><circle cx="385" cy="88" r="40"/></g><g fill="#3d9444"><circle cx="55" cy="95" r="30"/><circle cx="200" cy="100" r="30"/><circle cx="350" cy="100" r="30"/></g></svg>';
+// [soalan, pilihan, indeks betul, mata asas, penerangan]
+const QS=[
+["Apakah maksud AITAB?",["Jual beli secara tunai sahaja","Sewa kemudian beli","Pinjaman tanpa faedah","Perkongsian keuntungan"],1,100,"Sewa kemudian beli"],
+["AITAB merupakan gabungan dua kontrak, iaitu ...",["Murabahah dan mudarabah","Wakalah dan kafalah","Ijarah dan jual beli","Salam dan istisna‘"],2,100,"Ijarah dan jual beli"],
+["Dalam kontrak ijarah, pelanggan bertindak sebagai ...",["Penyewa aset","Pemilik asal aset","Penjamin bank","Penjual aset"],0,100,"Pelanggan ialah penyewa aset"],
+["Siapakah yang biasanya memiliki kenderaan sepanjang tempoh sewaan AITAB?",["Pelanggan","Pengedar kenderaan","Syarikat insurans","Institusi kewangan"],3,200,"Institusi kewangan memiliki aset sepanjang tempoh sewaan"],
+["Apakah yang dibayar oleh pelanggan sepanjang tempoh ijarah?",["Dividen","Sewa","Zakat perniagaan","Faedah pinjaman"],1,200,"Pelanggan membayar sewa"],
+["Bilakah pemilikan aset berpindah kepada pelanggan?",["Sebaik sahaja permohonan diluluskan","Sebelum tempoh sewaan bermula","Selepas proses jual beli pada akhir tempoh yang dipersetujui","Setiap kali pelanggan membayar sewa"],2,200,"Pemilikan berpindah selepas proses jual beli yang dipersetujui"],
+["Antara berikut, yang manakah contoh penggunaan AITAB?",["Pembiayaan pembelian kenderaan","Akaun simpanan biasa","Pemindahan wang antara bank","Pembayaran bil elektrik"],0,200,"Pembiayaan pembelian kenderaan"],
+["Apakah peranan institusi kewangan dalam pembiayaan AITAB?",["Menjadi penyewa sepanjang tempoh kontrak","Membeli aset dan menyewakannya kepada pelanggan sebelum menjualnya","Memberikan aset secara percuma","Menjamin keuntungan tetap pelanggan"],1,300,"Institusi kewangan membeli, menyewa dan kemudian menjual aset"],
+["Mengapakah AITAB dikategorikan sebagai pembiayaan Islam?",["Kerana menggunakan kadar faedah yang tinggi","Kerana tidak melibatkan sebarang kontrak","Kerana menggunakan struktur sewaan dan jual beli yang mematuhi prinsip Syariah","Kerana pelanggan tidak perlu membuat bayaran"],2,300,"Struktur sewaan dan jual beli mematuhi prinsip Syariah"],
+["Antara berikut, yang manakah tanggungjawab pelanggan sebagai penyewa?",["Membayar sewa mengikut jadual yang dipersetujui","Menjual aset kepada pihak lain tanpa kebenaran","Menukar pemilik aset secara sendiri","Mengabaikan semua syarat kontrak"],0,300,"Membayar sewa mengikut jadual"]
+];
+const TIME=15, app=document.getElementById("app");
+let S={}, db=null, rows=[], pid=null, name="";
+try{pid=localStorage.getItem("pk_pid");if(!pid){pid="p"+Math.random().toString(36).slice(2,10);localStorage.setItem("pk_pid",pid)}name=localStorage.getItem("pk_name")||""}catch(e){pid=pid||"p"+Math.random().toString(36).slice(2,10)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function localRows(){try{return JSON.parse(localStorage.getItem("pk_local")||"[]")}catch(e){return[]}}
+function el(t,c,tx){const x=document.createElement(t);if(c)x.className=c;if(tx!=null)x.textContent=tx;return x}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function scene(){const s=el("div","scene");s.insertAdjacentHTML("afterbegin",TREES);app.textContent="";app.append(s);return s}
+function center(s){const c=el("div","center");s.append(c);return c}
+
+(async()=>{
+  try{
+    if(window.claude&&claude.use){
+      db=await claude.use("db");
+      if(db)db.collection("scores").orderBy("score","desc").limit(20).onSnapshot(s=>{rows=s.docs.map(d=>d.data());if(S.screen==="board")board()},()=>{});
+    }
+  }catch(e){db=null}
+})();
+
+function home(){
+  S={screen:"home"};const c=center(scene());
+  c.append(el("h1",null,"🔴 Tangkap Ilmu AITAB"),el("p","sub","Baling Pokéball ke jawapan yang betul!"));
+  const card=el("div","card");
+  card.append(el("div",null,"Nama pemain:"));
+  const inp=el("input");inp.maxLength=16;inp.placeholder="Contoh: Ash";inp.value=name;card.append(inp);
+  const go=el("button","btn","Mula Bermain");
+  go.onclick=()=>{name=inp.value.trim()||"Jurulatih";try{localStorage.setItem("pk_name",name)}catch(e){}start()};
+  const sb=el("button","btn alt","🏆 Scoreboard");sb.onclick=board;
+  card.append(go,sb,el("p","muted","10 soalan AITAB · 15 saat setiap soalan · soalan susah dan jawapan laju beri lebih mata"));
+  c.append(card);
+}
+
+function start(){S={screen:"quiz",i:0,score:0,right:0};ask()}
+
+function ask(){
+  const q=QS[S.i];S.locked=false;S.t0=performance.now();
+  const sc=scene();
+  const hud=el("div","hud");hud.append(el("span",null,"👤 "+name),el("span",null,(S.i+1)+"/"+QS.length),el("span",null,"⭐ "+S.score));
+  const dlg=el("div","dialog");
+  const ql=el("div","ql");const tm=el("span",null,"⏱ 15");ql.append(el("span",null,"Soalan "+(S.i+1)+" · CP "+q[3]),tm);
+  const bar=el("div","bar");const fill=document.createElement("i");bar.append(fill);
+  dlg.append(ql,el("div",null,q[0]),bar);
+  const field=el("div","field");
+  shuffle([0,1,2,3]).forEach((k,pos)=>{
+    const m=MONS[pos],c=el("button","cell");c.dataset.k=k;
+    const mon=el("div","mon");mon.innerHTML=m.s;
+    c.append(el("div","bub",q[1][k]),mon,el("div","tag",m.n+" · CP "+q[3]));
+    c.onclick=()=>pick(k,c);field.append(c);
+  });
+  const fb=el("div","fb","Ketik Pokémon yang mewakili jawapan betul!");fb.id="fb";
+  const bw=el("div","ballwrap");bw.id="bw";const ball=el("div","ball");const inner=el("div");inner.style.cssText="width:100%;height:100%";inner.innerHTML=BALL;ball.append(inner);bw.append(ball);
+  sc.append(hud,dlg,field,fb,bw);
+  clearInterval(S.tid);
+  S.tid=setInterval(()=>{
+    const left=Math.max(0,TIME-(performance.now()-S.t0)/1000);
+    tm.textContent="⏱ "+Math.ceil(left);fill.style.width=(left/TIME*100)+"%";
+    if(left<=0&&!S.locked)pick(-1,null);
+  },100);
+}
+
+async function pick(k,cell){
+  if(S.locked)return;S.locked=true;clearInterval(S.tid);
+  const q=QS[S.i],left=Math.max(0,TIME-(performance.now()-S.t0)/1000),ok=k===q[2];
+  let gain=0;if(ok){gain=q[3]+Math.round(q[3]*left/TIME);S.score+=gain;S.right++}
+  const fb=document.getElementById("fb");
+  if(cell){
+    fb.textContent="";
+    const ball=document.getElementById("bw").firstChild,inner=ball.firstChild,mon=cell.querySelector(".mon");
+    const br=ball.getBoundingClientRect(),mr=mon.getBoundingClientRect();
+    const dx=mr.left+mr.width/2-(br.left+br.width/2),dy=mr.top+mr.height/2-(br.top+br.height/2);
+    await ball.animate([{transform:"translate(0,0) scale(1) rotate(0deg)"},{transform:"translate("+dx*.5+"px,"+(dy*.5-70)+"px) scale(.85) rotate(360deg)",offset:.5},{transform:"translate("+dx+"px,"+dy+"px) scale(.6) rotate(720deg)"}],{duration:650,easing:"ease-out",fill:"forwards"}).finished;
+    mon.style.animation="none";
+    mon.animate([{transform:"scale(1)",opacity:1},{transform:"scale(0)",opacity:0}],{duration:300,fill:"forwards"});
+    await inner.animate([{transform:"rotate(0)"},{transform:"rotate(-28deg)"},{transform:"rotate(28deg)"},{transform:"rotate(-28deg)"},{transform:"rotate(28deg)"},{transform:"rotate(0)"}],{duration:1100}).finished;
+    if(ok){
+      const sp=el("div","spark","✨");cell.append(sp);
+      sp.animate([{transform:"scale(.3)",opacity:1},{transform:"scale(1.6)",opacity:0}],{duration:700});
+    }else{
+      mon.animate([{transform:"scale(0)",opacity:0},{transform:"scale(1)",opacity:1}],{duration:300,fill:"forwards"});
+      ball.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"});
+    }
+  }
+  document.querySelectorAll(".cell").forEach(c=>{const b=c.querySelector(".bub");if(+c.dataset.k===q[2])b.classList.add("ok");else if(c===cell)b.classList.add("bad")});
+  fb.textContent=(ok?"🎉 Berjaya ditangkap! +"+gain+" mata":(k<0?"⏰ Masa tamat! +0 mata":"💨 Pokémon terlepas! +0 mata"))+"\nJawapan: "+q[4];
+  await sleep(2800);
+  S.i++;S.i<QS.length?ask():finish();
+}
+
+async function finish(){
+  S.screen="result";const c=center(scene());
+  c.append(el("h1",null,"🎉 Tamat!"),el("p","sub",name+", ini skor terkumpul anda"));
+  const card=el("div","card");
+  card.append(el("div","big",String(S.score)),el("p","muted",S.right+" daripada "+QS.length+" ditangkap"));
+  const note=el("p","muted","Menyimpan skor…");card.append(note);
+  const sb=el("button","btn","🏆 Lihat Scoreboard");sb.onclick=board;
+  const again=el("button","btn alt","Main Lagi");again.onclick=start;
+  card.append(sb,again);c.append(card);
+  note.textContent=await save()?"Skor disimpan ke scoreboard.":"Skor disimpan pada peranti ini sahaja.";
+}
+
+async function save(){
+  const rec={pid,name,score:S.score,ts:Date.now()};
+  if(db){
+    try{const old=rows.find(r=>r.pid===pid);if(!old||old.score<rec.score)await db.doc("scores/"+pid).set(rec);return true}catch(e){}
+  }
+  try{
+    const l=localRows(),o=l.find(r=>r.pid===pid);
+    if(!o)l.push(rec);else if(o.score<rec.score)Object.assign(o,rec);
+    localStorage.setItem("pk_local",JSON.stringify(l));
+  }catch(e){}
+  return false;
+}
+
+function board(){
+  S.screen="board";const c=center(scene());
+  c.append(el("h1",null,"🏆 Scoreboard"),el("p","sub","Pemenang: skor terkumpul tertinggi"));
+  const card=el("div","card");
+  const list=rows.length?rows:localRows().sort((a,b)=>b.score-a.score);
+  if(!list.length)card.append(el("p","muted","Belum ada skor. Jadi yang pertama!"));
+  list.forEach((r,i)=>{
+    const d=el("div","row"+(r.pid===pid?" me":""));
+    d.append(el("span","r",i===0?"👑":i===1?"🥈":i===2?"🥉":String(i+1)),el("span","nm",r.name||"Jurulatih"),el("span","sc",String(r.score)));
+    card.append(d);
+  });
+  const play=el("button","btn","Main");play.onclick=()=>name?start():home();
+  const hm=el("button","btn alt","Menu Utama");hm.onclick=home;
+  card.append(play,hm);
+  if(!db)card.append(el("p","muted","Scoreboard bersama tidak tersedia; memaparkan skor pada peranti ini."));
+  c.append(card);
+}
+home();
+</script>
+</body>
+</html>
